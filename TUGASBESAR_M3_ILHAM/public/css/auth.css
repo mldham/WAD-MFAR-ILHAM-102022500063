@@ -1,0 +1,42 @@
+/* Halaman Masuk dan Daftar. Kolom isian, tombol, dan pesan ada di base.css. */
+
+.auth {
+  max-width: var(--lebar-auth);
+  margin: 0 auto;
+  padding: 64px 20px 96px;
+}
+
+.auth h1 { margin-bottom: 28px; }
+
+/* kotak centang: seluruh baris bisa diklik, tinggi minimal 44px */
+.ingat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+.ingat input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.petunjuk { margin-top: 8px; color: var(--mute); font-size: var(--t-kecil); }
+
+.form-auth .tombol-auth {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  background: var(--cta);
+}
+.form-auth .tombol-auth:hover { background: var(--cta-strong); }
+
+.alihan { margin-top: 28px; color: var(--mute); text-align: center; }
+.alihan a { color: var(--brand); font-weight: 600; }
+.alihan a:hover { color: var(--brand-strong); }
+
+@media (max-width: 720px) {
+  .auth { padding-top: 40px; }
+}

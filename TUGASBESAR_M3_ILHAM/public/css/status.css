@@ -1,0 +1,113 @@
+/* Halaman Cek Pesanan. Warna, radius, dan pesan sukses ada di base.css. */
+
+.status {
+  max-width: var(--lebar-baca);
+  margin: 0 auto;
+  padding: 56px 20px 96px;
+}
+
+.status h1 { margin-bottom: 24px; }
+.status h2 { margin: 40px 0 12px; }
+
+/* ---------- pesanan terbaru ---------- */
+
+.pesanan {
+  --pad-kartu: 28px;
+  padding: var(--pad-kartu);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.pesanan h3 { font-size: var(--t-sedang); font-weight: 650; letter-spacing: -0.01em; }
+.nomor { margin-top: 2px; color: var(--mute); }
+
+/* tahap pesanan: gelembung dari logo yang tersambung garis, terisi sampai tahap sekarang */
+.tahap {
+  display: flex;
+  gap: 8px;
+  margin: 28px 0 28px;
+  list-style: none;
+}
+.tahap li {
+  position: relative;
+  flex: 1;
+  padding-top: 28px;
+  color: var(--mute);
+  font-size: var(--t-kecil);
+  line-height: 1.4;
+}
+.tahap li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-input);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.tahap li::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 18px;
+  right: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.tahap li:last-child::after { display: none; }
+
+.tahap li.lewat { color: var(--ink); }
+.tahap li.lewat::before { border-color: var(--brand); background: var(--brand); }
+.tahap li.lewat::after { background: var(--brand); }
+
+.tahap li.sekarang {
+  color: var(--brand-strong);
+  font-weight: 650;
+}
+.tahap li.sekarang::before {
+  border-color: var(--brand);
+  background: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-tint-2);
+}
+
+.rincian {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: 12px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.rincian dt { color: var(--mute); }
+.rincian dd { font-weight: 600; }
+.rincian .total { font-size: var(--t-besar); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.belum { color: var(--mute); font-size: var(--t-isi); font-weight: 400; }
+
+/* ---------- pesanan sebelumnya: baris ringkas, bukan kartu ---------- */
+
+.riwayat { list-style: none; }
+.riwayat li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.riwayat li:first-child { border-top: 1px solid var(--line); }
+.riwayat small { display: block; color: var(--mute); font-size: var(--t-kecil); }
+.riwayat strong { font-size: var(--t-isi); font-weight: 600; white-space: nowrap; }
+
+.kosong { max-width: 52ch; color: var(--mute); }
+.kosong a { color: var(--brand); font-weight: 600; }
+.kosong a:hover { color: var(--brand-strong); }
+
+@media (max-width: 560px) {
+  .status { padding-top: 32px; }
+  .pesanan { --pad-kartu: 20px; }
+  .rincian { grid-template-columns: 1fr; gap: 2px; }
+  .rincian dd { margin-bottom: 12px; }
+}

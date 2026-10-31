@@ -1,0 +1,314 @@
+/* Dasar tampilan Laundry Abah. Dimuat di semua halaman lewat layouts/app.blade.php.
+   CSS per halaman (order, status, auth, admin) hanya berisi yang khusus halaman itu.
+
+   Alasan keputusan desain:
+   - Warna inti navy diambil dari logo (#2b588d). Sisanya netral. Oranye hanya untuk satu
+     tombol utama per halaman, supaya mata langsung tahu aksi yang penting.
+   - Radius: tombol pil penuh, kolom isian 12px, kartu 20px. Bentuk berbeda untuk fungsi berbeda.
+   - Tanpa bayangan: pemisah memakai garis 1px, tidak ada elemen yang perlu terlihat melayang.
+   - Inter dipertahankan karena sudah dipakai proyek ini, mudah dibaca di form dan angka tabel.
+   - Skala huruf: lima tingkat berbasis rem (14, 16, 20, 28, 36 px pada ukuran dasar browser).
+     Isi 16px supaya terbaca nyaman di layar kerja admin dan di ponsel. Lompatan 1,25x antar tingkat
+     membuat judul bagian beda jelas dari isi. Ukuran baru ditambah di sini, bukan di CSS halaman.
+   - Umpan balik aksi (tersimpan, dihapus, pesanan masuk) ditulis sebagai fakta di tempat aksi terjadi,
+     bukan kotak alert berwarna di atas halaman. Gaya ada di bagian "kabar" di bawah. */
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #0f1b2d;
+  --mute: #566274;
+  --line: #e2e8f0;
+  --line-input: #b9c4d2;
+
+  --brand: #2b588d;
+  --brand-strong: #1f4570;
+  --brand-tint: #eef3f9;
+  --brand-tint-2: #d9e5f2;
+
+  --cta: #c2410c;
+  --cta-strong: #9a3412;
+
+  --err-ink: #a1261d;
+  --err-bg: #fff4f2;
+  --err-line: #f2cfc9;
+
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* skala huruf */
+  --t-kecil: 0.875rem;
+  --t-isi: 1rem;
+  --t-sedang: 1.25rem;
+  --t-besar: 1.75rem;
+  --t-judul: clamp(1.75rem, 1.35rem + 1.1vw, 2.25rem);
+
+  /* lebar: navbar dan halaman admin memakai lebar yang sama supaya tepinya segaris */
+  --lebar-halaman: 1280px;
+  --lebar-form: 800px;
+  --lebar-baca: 720px;
+  --lebar-auth: 480px;
+
+  --nav-h: 76px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-isi);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a, button, label[for], select, summary { cursor: pointer; }
+:disabled { cursor: not-allowed; }
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+h1 { font-size: var(--t-judul); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+h2 { font-size: var(--t-sedang); font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; }
+
+.sr,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- navbar ---------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px max(24px, calc((100% - var(--lebar-halaman)) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar .merek {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 12px;
+  color: var(--ink);
+  font-size: var(--t-sedang);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+}
+.navbar .merek img { border-radius: var(--r-sm); }
+.navbar .merek .teks span { color: var(--brand); }
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.navbar nav a,
+.navbar .tautan-keluar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: var(--t-isi);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.navbar nav a:hover,
+.navbar .tautan-keluar:hover {
+  background: var(--brand-tint);
+  color: var(--brand-strong);
+}
+
+.navbar nav a.aktif {
+  background: var(--brand-tint);
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+/* satu tombol di navbar: ajakan untuk membuat akun */
+.navbar nav a.tombol-nav {
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+.navbar nav a.tombol-nav:hover { background: var(--brand); color: #fff; }
+.navbar nav a.tombol-nav.aktif { background: var(--brand); color: #fff; }
+
+.navbar form { display: inline-flex; }
+
+.navbar .akun-nama {
+  max-width: 160px;
+  padding: 0 8px 0 12px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--t-isi);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .navbar { flex-wrap: wrap; padding: 10px 16px 8px; }
+  .navbar nav { width: 100%; margin-left: -6px; gap: 2px; flex-wrap: wrap; }
+  .navbar nav a,
+  .navbar .tautan-keluar { padding: 0 10px; }
+}
+
+/* ---------- tombol ---------- */
+
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: var(--t-isi);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.tombol:hover { background: var(--brand-strong); }
+.tombol:active { transform: translateY(1px); }
+.tombol:disabled { opacity: 0.5; transform: none; }
+
+/* aksi utama halaman: satu per halaman */
+.tombol-utama {
+  background: var(--cta);
+}
+.tombol-utama:hover { background: var(--cta-strong); }
+
+.tombol-blok { width: 100%; }
+
+/* ---------- kabar: umpan balik setelah aksi ----------
+   Fakta ditulis tebal di baris pertama, rincian di bawahnya. Dua garis tipis sebagai batas,
+   tanpa kotak berwarna, supaya tidak bersaing dengan satu tombol utama di halaman.
+   Varian .kabar-kartu dipakai di dalam kartu pesanan, .kabar-galat untuk yang gagal. */
+
+.kabar {
+  margin: 0 0 28px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.kabar-judul { font-size: var(--t-isi); font-weight: 650; }
+.kabar-isi { margin-top: 2px; color: var(--mute); }
+.kabar-galat .kabar-judul { color: var(--err-ink); }
+.kabar ul { margin-top: 6px; padding-left: 20px; }
+
+.kabar-kartu {
+  margin: calc(var(--pad-kartu, 28px) * -1) calc(var(--pad-kartu, 28px) * -1) 24px;
+  padding: 14px var(--pad-kartu, 28px);
+  border: 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--brand-tint);
+  color: var(--brand-strong);
+}
+
+/* galat di bawah kolom isian */
+.galat {
+  margin: 8px 0 0;
+  color: var(--err-ink);
+  font-size: var(--t-kecil);
+  font-weight: 500;
+}
+
+/* ---------- isian form (dipakai order dan auth) ---------- */
+
+.grup-form,
+.grup { margin-bottom: 20px; }
+
+.grup-form label,
+.grup label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: var(--t-isi);
+  font-weight: 600;
+}
+
+.grup-form input,
+.grup-form textarea,
+.grup input {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border: 1px solid var(--line-input);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s;
+}
+
+.grup-form textarea { resize: vertical; line-height: 1.5; }
+
+.grup-form input::placeholder,
+.grup-form textarea::placeholder,
+.grup input::placeholder { color: #6b7789; }
+
+.grup-form input:hover,
+.grup-form textarea:hover,
+.grup input:hover { border-color: var(--mute); }
+
+.grup-form input:focus-visible,
+.grup-form textarea:focus-visible,
+.grup input:focus-visible {
+  border-color: var(--brand);
+  outline: 2px solid var(--brand);
+  outline-offset: 0;
+}
+
+.grup input[aria-invalid="true"] { border-color: var(--err-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar nav a,
+  .navbar .tautan-keluar,
+  .tombol,
+  .grup-form input,
+  .grup-form textarea,
+  .grup input { transition: none; }
+  .tombol:active { transform: none; }
+}
